@@ -1,8 +1,10 @@
-
-
 # Minecraft Diamond Strip-Mining Monte Carlo
 
-A Monte Carlo simulation that estimates the probability of finding diamonds when **strip-mining** in **Minecraft 1.17 (pre-1.18)**, using a **full 3D vein model** and a **depth-calibrated distribution**.
+A Monte Carlo simulation of diamond discovery while strip-mining in Minecraft 1.17. It estimates the chance of uncovering at least one diamond from a tunnel using a 3D vein model weighted by depth.
+
+![Estimated diamond frequency by depth in the simulated vein model](docs/charts/per-block-probability-by-depth.png)
+
+[Demo video](https://youtu.be/CEpO1dZ1Rio) · [Simulation report](docs/simulation-report.pdf)
 
 ---
 
@@ -86,7 +88,7 @@ The program computes **n automatically** from your ε and δ.
 Install:
 
 ```bash
-pip install matplotlib
+python3 -m pip install -r requirements.txt
 ```
 
 ---
@@ -109,20 +111,11 @@ After that, the program prints the Hoeffding-required number of simulations and 
 
 ---
 
-## Example run (sample output)
+## Example result
 
-Below is one real run (B=200, Y=11, ε=0.01, δ=0.01, seed=1):
+A recorded run used a 200-block tunnel at Y=11 with seed 1 and a 99% confidence target.
 
 ```text
-Minecraft Diamond Strip-Mining Monte Carlo
-Tunnel length B (blocks, e.g. 200): 200
-Tunnel floor Y (recommended 5..12): 11
-Target abs error epsilon for p (e.g. 0.05): 0.01
-Delta (e.g. 0.05 for 95% confidence): 0.01
-Random seed (e.g. 42): 1
-
-Hoeffding: need n >= 26492 simulations for |p_hat - p| <= 0.01 with confidence >= 0.990.
-
 === Tunnel Monte Carlo (3D) ===
 Tunnel: length=200, height=2, floor_y=11, z=8
 Runs (n): 26492, seed: 1
@@ -130,48 +123,15 @@ Estimated p = P(find >=1 diamond): 0.7908
 Hoeffding: eps <= 0.0100 with delta=0.01 (confidence 0.990)
 Mean diamonds per tunnel E[X] (sample mean): 8.390
 Share of runs with 0 diamonds: 0.2092
-
-Plot diamond distribution vs depth (like chart)? (y/n): y
-How many chunks to sample (e.g. 50000): 50000
-
-=== Per-block diamond probability by Y (3D) ===
-Sampled chunks: 50000
-Y  q(y)=P(block is diamond ore)   diamonds per 100k blocks
- 1 0.0004758594                    47.59
- 2 0.0008850000                    88.50
- 3 0.0012315625                   123.16
- 4 0.0015558594                   155.59
- 5 0.0017412500                   174.12
- 6 0.0017566406                   175.66
- 7 0.0018730469                   187.30
- 8 0.0019472656                   194.73
- 9 0.0019413281                   194.13
-10 0.0019161719                   191.62
-11 0.0018735938                   187.36
-12 0.0017186719                   171.87
-13 0.0014407813                   144.08
-14 0.0008516406                    85.16
-15 0.0002847656                    28.48
 ```
 
----
+## More plots
 
-## Plots (optional)
+- [Probability estimate convergence](docs/charts/convergence.png)
+- [Diamond distribution by depth](docs/charts/diamonds-by-depth.png)
+- [Diamonds found per tunnel](docs/charts/diamonds-per-tunnel.png)
 
-If you chose `y` at the end, the program displays plots like:
-
-- Convergence of probability estimate
-- Distribution of diamonds found per tunnel
-- Diamond distribution vs depth
-- Per-block probability vs depth
-
-
-![Convergence](ConvergenceOfProbabilityEstimate.png)
-![Diamond distribution vs depth](DiamondDistributionVsDepth.png)
-![Diamonds per tunnel](DistributionOfDiamodnsFoundPerTunnel.png)
-![Per-block probability vs depth](Per-blockProbabilityvsDepth.png)
-
----
+The simulation plots the convergence and tunnel results. Respond `y` to the final prompt to sample chunks and plot diamond frequency by depth.
 
 ## Authors
 
