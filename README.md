@@ -1,5 +1,3 @@
-
-
 # Minecraft Diamond Strip-Mining Monte Carlo
 
 A Monte Carlo simulation that estimates the probability of finding diamonds when **strip-mining** in **Minecraft 1.17 (pre-1.18)**, using a **full 3D vein model** and a **depth-calibrated distribution**.
@@ -86,7 +84,7 @@ The program computes **n automatically** from your ε and δ.
 Install:
 
 ```bash
-pip install matplotlib
+python3 -m pip install -r requirements.txt
 ```
 
 ---
@@ -166,10 +164,10 @@ If you chose `y` at the end, the program displays plots like:
 - Per-block probability vs depth
 
 
-![Convergence](ConvergenceOfProbabilityEstimate.png)
-![Diamond distribution vs depth](DiamondDistributionVsDepth.png)
-![Diamonds per tunnel](DistributionOfDiamodnsFoundPerTunnel.png)
-![Per-block probability vs depth](Per-blockProbabilityvsDepth.png)
+![Convergence](docs/charts/convergence.png)
+![Diamond distribution vs depth](docs/charts/diamonds-by-depth.png)
+![Diamonds per tunnel](docs/charts/diamonds-per-tunnel.png)
+![Per-block probability vs depth](docs/charts/per-block-probability-by-depth.png)
 
 ---
 
@@ -186,3 +184,8 @@ If you chose `y` at the end, the program displays plots like:
 - https://en.wikipedia.org/wiki/Monte_Carlo_method
 - https://en.wikipedia.org/wiki/Central_limit_theorem
 - Course / lab materials: Monte Carlo methods, Hoeffding inequality
+
+## Project resources
+
+- [Demo video](https://youtu.be/CEpO1dZ1Rio)
+- [Simulation report](docs/simulation-report.pdf)
