@@ -146,3 +146,17 @@ The simulation plots the convergence and tunnel results. Respond `y` to the fina
 - https://en.wikipedia.org/wiki/Monte_Carlo_method
 - https://en.wikipedia.org/wiki/Central_limit_theorem
 - Course / lab materials: Monte Carlo methods, Hoeffding inequality
+
+## Empirical Hoeffding check
+
+Run the optional experiment from the repository root:
+
+```sh
+python hoeffding_experiment.py --output docs/charts/hoeffding-empirical.png
+```
+
+With the default seed and a tunnel of 64 blocks at Y=8, the reference estimate is 0.4064 from 5,000 simulations. The experiment then makes 100 repeated estimates with 185 simulations each. One of the 100 differs from the reference by more than 0.10.
+
+![Histogram of absolute errors against the reference estimate](docs/charts/hoeffding-empirical.png)
+
+Hoeffding's 5% bound concerns the unknown true probability. The plotted errors use a Monte Carlo reference with its own uncertainty, so this is an illustration of the bound under the simulator's assumptions. Run `python hoeffding_experiment.py --help` to change the parameters.
